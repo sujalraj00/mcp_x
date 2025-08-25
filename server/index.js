@@ -3,6 +3,10 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { SSEServerTransport } from "@modelcontextprotocol/sdk/server/sse.js";
 import { createPost } from "./mcp.tool.js";
 import { z } from "zod";
+import {config} from "dotenv";
+config();
+
+const PORT = process.env.PORT || 5001;
 
 const server = new McpServer({
     name: "example-server",
@@ -68,5 +72,5 @@ app.post("/messages", async (req, res) => {
 });
 
 app.listen(5001, () => {
-    console.log("Server is running on http://localhost:5001");
+    console.log(`Server is running on port ${PORT}`);
 });

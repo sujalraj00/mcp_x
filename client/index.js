@@ -22,7 +22,8 @@ input: process.stdin,
 output: process.stdout,
 });
 
-mcpClient.connect(new SSEClientTransport( new URL("http://localhost:5001/sse")))
+//mcpClient.connect(new SSEClientTransport( new URL("http://localhost:5001/sse")))
+mcpClient.connect(new SSEClientTransport( new URL("https://mcp-x.onrender.com/sse")))
   .then(async () => {
     console.log("Connected to mcp server");
 

@@ -10,7 +10,8 @@ const twitterClient = new TwitterApi({
 })
 
 export async function createPost(status) {
-    const newPost = await twitterClient.v2.tweet(status);
+    try{
+const newPost = await twitterClient.v2.tweet(status);
 
     return {
         content: [
@@ -20,4 +21,11 @@ export async function createPost(status) {
             }
         ]
     }
+    } catch (err) {
+    console.error("Twitter API error:", err);
+    return {
+      content: [{ type: "text", text: `Error posting tweet: ${err.message}` }]
+    }
+  }
+    
 }
